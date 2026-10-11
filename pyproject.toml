@@ -1,0 +1,29 @@
+[project]
+name = "earthquake-frequency-analysis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Anisha", email = "iamanisharastogi@gmail.com" }
+]
+requires-python = ">=3.8"
+dependencies = [
+    "fastapi>=0.124.4",
+    "psycopg[binary]>=3.2.13",
+    "pydantic-settings>=2.8.1",
+    "requests>=2.32.4",
+    "uvicorn>=0.33.0",
+]
+
+[project.scripts]
+earthquake-frequency-analysis = "earthquake_frequency_analysis:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "ruff>=0.17.0",
+]
