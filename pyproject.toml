@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Anisha", email = "iamanisharastogi@gmail.com" }
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.124.4",
     "psycopg[binary]>=3.2.13",
@@ -24,6 +24,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "pytest>=8.3.5",
     "ruff>=0.17.0",
 ]
