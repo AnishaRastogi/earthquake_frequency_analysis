@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from earthquake_frequency_analysis.api.main import app
 
 client = TestClient(app)
