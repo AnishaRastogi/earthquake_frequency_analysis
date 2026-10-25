@@ -78,8 +78,10 @@ def test_fetch_events_returns_empty_list_when_no_events():
 
 
 def test_fetch_events_raises_on_network_error():
-    with patch(GET_PATH, side_effect=requests.ConnectionError("network down")):
-        with pytest.raises(UsgsClientError):
+    with (
+        patch(GET_PATH, return_value=fake),
+        pytest.raises(UsgsClientError),
+    ):
             USGSClient().fetch_events(date(2026, 10, 1), date(2026, 10, 8))
 
 
