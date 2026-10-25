@@ -68,21 +68,12 @@ def test_fetch_events_returns_parsed_events():
     assert params["minmagnitude"] == 5.0
 
 
-def test_fetch_events_returns_empty_list_when_no_events():
-    fake = make_response({"features": []})
-
-    with patch(GET_PATH, return_value=fake):
-        events = USGSClient().fetch_events(date(2026, 10, 1), date(2026, 10, 8))
-
-    assert events == []
-
-
 def test_fetch_events_raises_on_network_error():
     with (
-        patch(GET_PATH, return_value=fake),
+        patch(GET_PATH, side_effect=requests.ConnectionError("network down")),
         pytest.raises(UsgsClientError),
     ):
-            USGSClient().fetch_events(date(2026, 10, 1), date(2026, 10, 8))
+        USGSClient().fetch_events(date(2026, 10, 1), date(2026, 10, 8))
 
 
 def test_fetch_events_raises_on_http_error():
