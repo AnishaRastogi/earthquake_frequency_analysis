@@ -63,3 +63,14 @@ subduction zone (Guam, Northern Mariana Islands) separately.
 
 Decision: place text is a display label only. Regions for N1 are derived
 from latitude and longitude with a spatial join.
+
+## Check 6: Event types
+46,761 earthquakes, 9 volcanic eruptions and 3 landslides; no missing types.
+Eruptions and landslides are real seismic events but not tectonic
+earthquakes, so they don't follow Gutenberg-Richter.
+Decision: the silver view keeps only event_type = 'earthquake'.
+
+## Silver view: earthquakes_clean
+Verified: 46,773 raw rows, 46,755 in the view. The 18 removed rows are exactly
+the 6 duplicates (each dropped on the side the keep-rule predicts), 9 volcanic
+eruptions and 3 landslides.
