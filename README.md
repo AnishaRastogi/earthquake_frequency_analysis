@@ -8,7 +8,7 @@ How often do earthquakes of a given size happen worldwide? This project loads ab
 
 ## Key findings
 
-- **The data is complete.** There are no missing values, no out-of-range values and no months without events.
+- **The download has no gaps.** There are no missing values, no out-of-range values and no months without events.
 - **The way magnitude is measured changes with size.** Only 6% of events between M4.5 and M5.0 have a moment magnitude (Mw), compared with 96% between M6.0 and M6.5. Mixing the two scales could bias a fit, so the fit will use Mw events from M6.0.
 - **Place names can't be used to group regions.** For example, "Japan" and "Japan region" appear as separate places. Regions will come from coordinates instead.
 - **18 of 46,773 records were excluded:** 6 duplicates, 9 volcanic eruptions and 3 landslides.
