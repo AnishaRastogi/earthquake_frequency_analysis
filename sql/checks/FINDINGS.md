@@ -74,3 +74,13 @@ Decision: the silver view keeps only event_type = 'earthquake'.
 Verified: 46,773 raw rows, 46,755 in the view. The 18 removed rows are exactly
 the 6 duplicates (each dropped on the side the keep-rule predicts), 9 volcanic
 eruptions and 3 landslides.
+
+## Completeness magnitude (Mw events, 2021-2026)
+Maximum curvature per year: 5.0 to 5.2; corrected (+0.2): 5.2 to 5.4.
+Stable across years, so one threshold fits the whole period.
+Threshold for N1: M6.0 on Mw events. It is the higher of the completeness
+magnitude (5.4) and the scale switch (check 5c: only 49% of events have an Mw at
+5.0-5.5, 89% at 5.5-6.0). Maximum curvature underestimates here because Mw
+coverage fades in gradually; the Gutenberg-Richter curve confirms it, with the
+Mw-only curve joining the straight line only at about 5.7-5.8.
+M5.5 is kept as a sensitivity check.
