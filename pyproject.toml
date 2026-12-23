@@ -1,7 +1,7 @@
 [project]
 name = "earthquake-frequency-analysis"
 version = "0.1.0"
-description = "Add your description here"
+description = ""
 readme = "README.md"
 authors = [
     { name = "Anisha", email = "iamanisharastogi@gmail.com" }
